@@ -1,8 +1,8 @@
 {
   "id": "rommarcade",
   "name": "RomMArcade",
-  "version": "0.2.5",
-  "description": "Open a game in RomMArcade: it installs the game through EmuDeck if needed, then plays it.",
+  "version": "0.3.0",
+  "description": "Open a game or a whole platform in RomMArcade: it installs the game through EmuDeck if needed, then plays it.",
   "author": "jkoehler11",
   "homepage": "https://github.com/jkoehler11/RomMArcade",
   "settings": [
@@ -11,7 +11,7 @@
       "label": "Offer RomMArcade when you press Play",
       "type": "boolean",
       "default": true,
-      "help": "Off hides the Play entry; RomM's own Play stays as it was."
+      "help": "Off hides the RomMArcade Play entries on games and on platforms; RomM's own Play stays as it was."
     },
     {
       "key": "extra_query",
@@ -19,7 +19,7 @@
       "type": "text",
       "default": "&play=1",
       "placeholder": "&play=1",
-      "help": "Appended to the rommarcade:// link. play=1 installs the game first and then starts it; clear this to only open the game."
+      "help": "Appended to the rommarcade:// game link. play=1 installs the game first and then starts it; clear this to only open the game."
     },
     {
       "key": "web_url",
@@ -37,6 +37,15 @@
       "url": "rommarcade://open?rom={rom_id}&platform={platform_slug}&name={rom_name}{setting.extra_query}",
       "open": "new-tab",
       "slot": "game.play",
+      "enabled_by": "enabled"
+    },
+    {
+      "id": "platform",
+      "label": "Play in RomMArcade",
+      "icon": "mdi-gamepad-variant",
+      "url": "rommarcade://open?platform={platform_slug}&name={platform_name}",
+      "open": "new-tab",
+      "slot": "platform.play",
       "enabled_by": "enabled"
     },
     {
