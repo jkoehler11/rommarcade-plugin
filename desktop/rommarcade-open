@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""Open RomMArcade on a game, from the URL RomM's plugin button opens.
+"""Open RomMArcade on a game or a platform, from the URL RomM's plugin opens.
 
 RomM's plugin points its "Play in RomMArcade" button at a URL like
 
     rommarcade://open?rom=428&platform=ngc&name=Luigi%27s%20Mansion&play=1
 
+and the play marker on a platform at one like
+
+    rommarcade://open?platform=gba&name=Game%20Boy%20Advance
+
 and this is what the desktop registers for the `rommarcade` scheme. RomMArcade
 owns the deep link: its local service keeps one pending target and consumes it
-once, so the UI lands on that game instead of the library's front page. This
-handler finds the copy that is already serving and hands the URL over. A copy
-that is not running is started first, and the URL is handed over as soon as the
-new service answers.
+once, so the UI lands on that game (or that platform's page) instead of the
+library's front page. This handler finds the copy that is already serving and
+hands the URL over. A copy that is not running is started first, and the URL is
+handed over as soon as the new service answers.
 
 The desktop app reads no URL from its command line, which is why starting it and
 then posting the target is the only order that works: the queue is persisted, so
@@ -317,14 +321,23 @@ def parse(url: str) -> dict[str, object] | None:
         rom_id = int((query.get("rom") or query.get("rom_id") or ["0"])[0])
     except ValueError:
         rom_id = 0
-    if rom_id <= 0:
-        log(f"the URL names no game: {url}")
+    platform = (query.get("platform") or query.get("platform_slug") or [""])[0]
+    # A link names a game or a platform. The platform one is what RomM's play
+    # marker on a platform opens, and it lands on that platform's page.
+    if rom_id <= 0 and not platform:
+        log(f"the URL names no game or platform: {url}")
         return None
     return {
-        "rom": rom_id,
+        "rom": max(rom_id, 0),
         "name": (query.get("name") or query.get("rom_name") or [""])[0],
-        "platform": (query.get("platform") or query.get("platform_slug") or [""])[0],
-        "play": action == "play" or (query.get("play") or [""])[0].lower() in ("1", "true", "yes"),
+        "platform": platform,
+        # Nothing is installed or started without a game, so a platform link
+        # never carries a play flag.
+        "play": rom_id > 0
+        and (
+            action == "play"
+            or (query.get("play") or [""])[0].lower() in ("1", "true", "yes")
+        ),
     }
 
 
@@ -347,7 +360,7 @@ def main(argv: list[str]) -> int:
     if target is None:
         return 2
     log(
-        f"{url} rom={target['rom']} name={target['name'] or '?'} "
+        f"{url} rom={target['rom'] or '-'} name={target['name'] or '?'} "
         f"platform={target['platform'] or '?'} play={int(bool(target['play']))}"
     )
 

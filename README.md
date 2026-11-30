@@ -133,6 +133,17 @@ The marker answers a press when a plugin can start the platform, and opens this
 action; the same action sits in the platform header's action ribbon, beside
 Random. Both are hidden when `enabled` is off.
 
+The press reaches RomMArcade through the `rommarcade://` handler, which has to
+know about platform links as well as game links. The handler in this repository
+learned that in 0.3.4, so **re-run the installer after updating the plugin**:
+
+```bash
+./desktop/install.sh
+```
+
+A handler older than 0.3.4 logs `the URL names no game` and drops the press,
+which looks like a button that does nothing.
+
 ## Offer it only where RomMArcade can play
 
 RomMArcade installs and launches through EmuDeck, so a button on a platform that
@@ -161,7 +172,7 @@ emulator is missing when a press cannot be served.
 | Path | What it is |
 | --- | --- |
 | `plugin.json` | The manifest RomM reads and validates, and the file the install URL points at. |
-| `desktop/rommarcade-open` | The `rommarcade://` handler: finds or starts RomMArcade, then hands it the game. Python 3, standard library only. |
+| `desktop/rommarcade-open` | The `rommarcade://` handler: finds or starts RomMArcade, then hands it the game or platform. Python 3, standard library only. |
 | `desktop/rommarcade-url.desktop.example` | The desktop entry that claims the scheme. `install.sh` fills in the binary path. |
 | `desktop/install.sh` | Installs the handler and the entry for the current user; `--uninstall` removes them. |
 
