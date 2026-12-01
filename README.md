@@ -28,7 +28,7 @@ removing the plugin needs no restart.
 | On the RomM host | On the machine you play on |
 | --- | --- |
 | RomM 5.x with the plugin shelf, which today means [ROMulus](https://github.com/jkoehler11/ROMulus). A stock RomM release answers 404 on `GET /api/plugins` and has nowhere to install this. | [RomMArcade](https://github.com/jkoehler11/RomMArcade), from its releases page (AppImage, `.pkg`, setup `.exe`) or `packaging/install.sh` |
-| | EmuDeck, which owns the ROM folders, the launchers and the emulators RomMArcade drives |
+| | An emulator manager: EmuLibrary (the default) or EmuDeck. It owns the ROM folders, the launchers and the emulators RomMArcade drives. |
 
 The platform play marker needs a ROMulus build with the `platform.play` slot
 (0.1.2 or later). On an older build the action is dropped at install with a log
@@ -146,8 +146,8 @@ which looks like a button that does nothing.
 
 ## Offer it only where RomMArcade can play
 
-RomMArcade installs and launches through EmuDeck, so a button on a platform that
-machine has not mapped is a dead end. Name the platforms on the Play action and
+RomMArcade installs and launches through whichever provider is active, so a button
+on a platform that machine has not mapped is a dead end. Name the platforms on the Play action and
 it appears only on their games:
 
 ```json
@@ -161,8 +161,9 @@ emulator is missing when a press cannot be served.
 
 ## What it does not do
 
-- It does not install emulators. RomMArcade installs and launches through
-  EmuDeck, and names the emulator to add when one is missing.
+- It does not install emulators. RomMArcade installs and launches through its
+  provider — EmuLibrary by default, EmuDeck if that is what the machine uses — and
+  names the emulator to add when one is missing.
 - It does not run anything on the RomM server, and it does not download on it.
   The game lands on the machine running RomMArcade.
 - It does not register the scheme for you outside Linux; see above.

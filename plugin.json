@@ -1,8 +1,8 @@
 {
   "id": "rommarcade",
   "name": "RomMArcade",
-  "version": "0.3.6",
-  "description": "Open a game or a whole platform in RomMArcade: it installs the game through EmuDeck if needed, then plays it.",
+  "version": "0.3.7",
+  "description": "Open a game or a whole platform in RomMArcade: it installs the game with whichever emulator manager is active, then plays it.",
   "author": "jkoehler11",
   "homepage": "https://github.com/jkoehler11/RomMArcade",
   "settings": [
